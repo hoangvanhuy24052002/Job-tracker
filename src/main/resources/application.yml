@@ -19,3 +19,9 @@ spring:
 
 server:
   port: ${PORT:8080}
+
+app:
+  jwt:
+    # Base64-encoded key of at least 32 bytes. Generate one with: openssl rand -base64 32
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:PT1H}   # ISO-8601 duration, e.g. PT1H = 1 hour
