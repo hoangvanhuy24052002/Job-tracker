@@ -5,6 +5,7 @@ import com.jobtracker.application.dto.JobApplicationResponse;
 import com.jobtracker.common.PageResponse;
 import com.jobtracker.security.AuthUser;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -27,7 +28,7 @@ public class JobApplicationController {
     public PageResponse<JobApplicationResponse> list(
             @AuthenticationPrincipal AuthUser user,
             @RequestParam(required = false) ApplicationStatus status,
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         return service.findAll(user.id(), status, pageable);
     }
 
