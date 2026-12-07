@@ -22,3 +22,6 @@ jobs:
       # Runs unit tests and the Testcontainers integration tests (Docker is available on GitHub runners)
       - name: Build and test
         run: mvn -B verify
+
+      - name: Build Docker image
+        run: docker build -t job-tracker:ci .

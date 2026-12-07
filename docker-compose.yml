@@ -16,5 +16,22 @@ services:
       timeout: 5s
       retries: 10
 
+  # Only the database starts by default. Run the whole stack with:
+  #   JWT_SECRET=$(openssl rand -base64 32) docker compose --profile app up --build
+  app:
+    build: .
+    container_name: jobtracker-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/jobtracker
+      DB_USERNAME: jobtracker
+      DB_PASSWORD: jobtracker
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8080:8080"
+    profiles: ["app"]
+
 volumes:
   pgdata:
