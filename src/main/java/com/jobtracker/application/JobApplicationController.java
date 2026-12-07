@@ -2,8 +2,9 @@ package com.jobtracker.application;
 
 import com.jobtracker.application.dto.JobApplicationRequest;
 import com.jobtracker.application.dto.JobApplicationResponse;
-import com.jobtracker.user.TemporaryUserProvider;
+import com.jobtracker.security.AuthUser;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,37 +14,38 @@ import java.util.List;
 public class JobApplicationController {
 
     private final JobApplicationService service;
-    private final TemporaryUserProvider currentUser;
 
-    public JobApplicationController(JobApplicationService service, TemporaryUserProvider currentUser) {
+    public JobApplicationController(JobApplicationService service) {
         this.service = service;
-        this.currentUser = currentUser;
     }
 
     @GetMapping
-    public List<JobApplicationResponse> list() {
-        return service.findAll(currentUser.currentUserId());
+    public List<JobApplicationResponse> list(@AuthenticationPrincipal AuthUser user) {
+        return service.findAll(user.id());
     }
 
     @GetMapping("/{id}")
-    public JobApplicationResponse get(@PathVariable Long id) {
-        return service.findById(currentUser.currentUserId(), id);
+    public JobApplicationResponse get(@AuthenticationPrincipal AuthUser user, @PathVariable Long id) {
+        return service.findById(user.id(), id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public JobApplicationResponse create(@RequestBody JobApplicationRequest request) {
-        return service.create(currentUser.currentUserId(), request);
+    public JobApplicationResponse create(@AuthenticationPrincipal AuthUser user,
+                                         @RequestBody JobApplicationRequest request) {
+        return service.create(user.id(), request);
     }
 
     @PutMapping("/{id}")
-    public JobApplicationResponse update(@PathVariable Long id, @RequestBody JobApplicationRequest request) {
-        return service.update(currentUser.currentUserId(), id, request);
+    public JobApplicationResponse update(@AuthenticationPrincipal AuthUser user,
+                                         @PathVariable Long id,
+                                         @RequestBody JobApplicationRequest request) {
+        return service.update(user.id(), id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        service.delete(currentUser.currentUserId(), id);
+    public void delete(@AuthenticationPrincipal AuthUser user, @PathVariable Long id) {
+        service.delete(user.id(), id);
     }
 }
