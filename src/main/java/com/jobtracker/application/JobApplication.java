@@ -73,9 +73,9 @@ public class JobApplication {
         note.setApplication(this);
     }
 
+    /** Removing a note from the list deletes it (orphanRemoval = true). */
     public void removeNote(Note note) {
         notes.remove(note);
-        note.setApplication(null);
     }
 
     public Long getId() { return id; }

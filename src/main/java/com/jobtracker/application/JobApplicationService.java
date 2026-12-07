@@ -3,12 +3,13 @@ package com.jobtracker.application;
 import com.jobtracker.application.dto.JobApplicationRequest;
 import com.jobtracker.application.dto.JobApplicationResponse;
 import com.jobtracker.common.NotFoundException;
+import com.jobtracker.common.PageResponse;
 import com.jobtracker.user.User;
 import com.jobtracker.user.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @Transactional
@@ -23,10 +24,11 @@ public class JobApplicationService {
     }
 
     @Transactional(readOnly = true)
-    public List<JobApplicationResponse> findAll(Long userId) {
-        return applicationRepository.findByUserId(userId).stream()
-                .map(JobApplicationResponse::from)
-                .toList();
+    public PageResponse<JobApplicationResponse> findAll(Long userId, ApplicationStatus status, Pageable pageable) {
+        Page<JobApplication> page = (status == null)
+                ? applicationRepository.findByUserId(userId, pageable)
+                : applicationRepository.findByUserIdAndStatus(userId, status, pageable);
+        return PageResponse.from(page.map(JobApplicationResponse::from));
     }
 
     @Transactional(readOnly = true)
@@ -58,7 +60,7 @@ public class JobApplicationService {
      * Loads an application only if it belongs to the given user. Another user's
      * application is reported as "not found" so its existence is not revealed.
      */
-    JobApplication getOwned(Long userId, Long id) {
+    public JobApplication getOwned(Long userId, Long id) {
         return applicationRepository.findByIdAndUserId(id, userId)
                 .orElseThrow(() -> new NotFoundException("Application " + id + " not found"));
     }

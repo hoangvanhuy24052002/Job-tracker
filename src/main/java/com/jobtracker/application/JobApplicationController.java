@@ -2,12 +2,15 @@ package com.jobtracker.application;
 
 import com.jobtracker.application.dto.JobApplicationRequest;
 import com.jobtracker.application.dto.JobApplicationResponse;
+import com.jobtracker.common.PageResponse;
 import com.jobtracker.security.AuthUser;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/applications")
@@ -19,9 +22,13 @@ public class JobApplicationController {
         this.service = service;
     }
 
+    /** Example: GET /api/applications?status=INTERVIEW&page=0&size=10&sort=appliedDate,desc */
     @GetMapping
-    public List<JobApplicationResponse> list(@AuthenticationPrincipal AuthUser user) {
-        return service.findAll(user.id());
+    public PageResponse<JobApplicationResponse> list(
+            @AuthenticationPrincipal AuthUser user,
+            @RequestParam(required = false) ApplicationStatus status,
+            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return service.findAll(user.id(), status, pageable);
     }
 
     @GetMapping("/{id}")
@@ -32,14 +39,14 @@ public class JobApplicationController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public JobApplicationResponse create(@AuthenticationPrincipal AuthUser user,
-                                         @RequestBody JobApplicationRequest request) {
+                                         @Valid @RequestBody JobApplicationRequest request) {
         return service.create(user.id(), request);
     }
 
     @PutMapping("/{id}")
     public JobApplicationResponse update(@AuthenticationPrincipal AuthUser user,
                                          @PathVariable Long id,
-                                         @RequestBody JobApplicationRequest request) {
+                                         @Valid @RequestBody JobApplicationRequest request) {
         return service.update(user.id(), id, request);
     }
 
