@@ -188,7 +188,7 @@ GitHub Actions runs `mvn verify` on every push and pull request.
 
 ## Deploy it
 
-The app ships as one Docker container that serves both the web app and the API. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has step-by-step guides for Render and Railway.
+The app ships as one Docker container that serves both the web app and the API. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has step-by-step guides for Vercel + Neon, Render and Railway.
 
 ## Project structure
 
