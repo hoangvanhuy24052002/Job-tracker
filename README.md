@@ -86,6 +86,44 @@ erDiagram
 
 ## Run it on your computer
 
+### Windows: the easy way
+
+**You need:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Git](https://git-scm.com/download/win). You don't need to install Java or Maven, because Docker builds the app for you.
+
+```powershell
+cd $HOME\Downloads
+git clone https://github.com/hoangvanhuy24052002/Job-tracker.git
+cd Job-tracker
+.\run.ps1
+```
+
+Or open the **Job-tracker** folder in File Explorer and **double-click `run.cmd`**.
+
+The script starts Docker Desktop if it isn't running, creates a private login secret, builds the app, and opens **http://localhost:8080** in your browser. The first start takes a few minutes. After that it takes seconds.
+
+![Sign-in page](docs/ui-signin.png)
+
+Click **Create an account**, then **Try it with sample jobs** to fill your board.
+
+| Command | What it does |
+|---|---|
+| `.\run.ps1` | Start the app and open it in your browser |
+| `.\run.ps1 -Stop` | Stop the app. Your jobs stay saved. |
+| `.\run.ps1 -Logs` | Show the app's live log (`Ctrl + C` to leave) |
+| `.\run.ps1 -Reset` | Stop the app and delete all saved data |
+
+If Windows says *running scripts is disabled*, use `run.cmd`, or run `powershell -ExecutionPolicy Bypass -File .\run.ps1`.
+
+<details>
+<summary>Troubleshooting</summary>
+
+- **"failed to connect to the docker API"**: Docker Desktop isn't running. `run.ps1` starts it for you. If it still fails, open Docker Desktop and wait for **Engine running**.
+- **Docker Desktop mentions WSL**: run `wsl --update`, restart your PC, and try again.
+- **"port 5432 is already allocated"**: PostgreSQL is already installed and running on your PC. Stop its service in `services.msc` and run the script again.
+</details>
+
+### macOS / Linux, or running from your IDE
+
 **You need:** JDK 21, Maven 3.9+ and Docker.
 
 ```bash
@@ -167,4 +205,5 @@ src/main/resources
 ├── static/        Web app: index.html, app.css, app.js
 └── db/migration/  Flyway SQL migrations
 docs/              Screenshots, API guide, deployment guide
+run.ps1, run.cmd   One-command start on Windows
 ```
