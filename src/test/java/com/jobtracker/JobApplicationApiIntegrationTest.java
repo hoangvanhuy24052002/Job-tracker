@@ -17,8 +17,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -71,6 +73,32 @@ class JobApplicationApiIntegrationTest {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content(toJson(Map.of("email", email, "password", "wrong-password"))))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void me_returnsTheSignedInUser() throws Exception {
+        String token = registerAndLogin();
+
+        mvc.perform(get("/api/me").header("Authorization", bearer(token)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.fullName").value("Test User"))
+                .andExpect(jsonPath("$.email").exists());
+    }
+
+    @Test
+    void me_withoutToken_isRejected() throws Exception {
+        mvc.perform(get("/api/me")).andExpect(status().isUnauthorized());
+    }
+
+    // ---------- web app ----------
+
+    @Test
+    void webApp_isServedWithoutToken() throws Exception {
+        mvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Job Tracker")));
+        mvc.perform(get("/app.js")).andExpect(status().isOk());
+        mvc.perform(get("/app.css")).andExpect(status().isOk());
     }
 
     // ---------- CRUD ----------

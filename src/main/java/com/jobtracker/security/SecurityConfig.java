@@ -16,6 +16,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private static final String[] PUBLIC_PATHS = {
+            // Web app (static files). Data still needs a valid token.
+            "/", "/index.html", "/app.js", "/app.css", "/favicon.svg",
             "/api/auth/**",
             "/error",
             "/v3/api-docs/**",
