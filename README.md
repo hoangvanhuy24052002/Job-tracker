@@ -2,6 +2,8 @@
 
 ![Build](https://github.com/hoangvanhuy24052002/Job-tracker/actions/workflows/build.yml/badge.svg)
 
+**[▶ Try the live demo](https://jobtracker-free.vercel.app)**: create an account and click **Try it with sample jobs**. The first load can take a few seconds while the free server wakes up.
+
 A web app for keeping your job hunt in one place. Add every job you apply to, drag it from **Applied** to **Interview** to **Offer**, and keep notes from each conversation. It runs on a secure Spring Boot REST API, and every user sees only their own data.
 
 ![Job Tracker board](docs/ui-board.png)
@@ -188,7 +190,7 @@ GitHub Actions runs `mvn verify` on every push and pull request.
 
 ## Deploy it
 
-The app ships as one Docker container that serves both the web app and the API. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has step-by-step guides for Vercel + Neon, Render and Railway.
+The live demo runs on Vercel with a Neon PostgreSQL database. The app ships as one Docker container that serves both the web app and the API. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has step-by-step guides for Vercel + Neon, Render and Railway.
 
 ## Project structure
 
